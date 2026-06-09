@@ -16,7 +16,12 @@ function PageRenderer() {
 
   // Lock all inter-page scroll inputs
   useEffect(() => {
-    const preventDefault = (e: Event) => e.preventDefault();
+    const preventDefault = (e: Event) => {
+      const container = containerRef.current;
+      if (!container || isAnimatingRef.current) {
+        e.preventDefault();
+      }
+    }
     const opts: AddEventListenerOptions = { passive: false };
     const handleKey = (e: KeyboardEvent) => {
       const scrollKeys = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
@@ -25,7 +30,9 @@ function PageRenderer() {
     window.addEventListener("wheel", preventDefault, opts);
     window.addEventListener("touchmove", preventDefault, opts);
     window.addEventListener("keydown", handleKey, opts);
+    console.log("added");
     return () => {
+      console.log("remoed");
       window.removeEventListener("wheel", preventDefault);
       window.removeEventListener("touchmove", preventDefault);
       window.removeEventListener("keydown", handleKey);
@@ -43,7 +50,7 @@ function PageRenderer() {
     // Phase 1 — slide current content off-screen
     container.style.pointerEvents = "none";
     void container.offsetHeight;
-    container.style.transition = "transform 0.35s ease-in";
+    container.style.transition = "transform 2s ease-in";
     container.style.transform  = `translateX(${slideOut})`;
 
     container.addEventListener("transitionend", function onSlideOut(e: TransitionEvent) {
@@ -61,7 +68,7 @@ function PageRenderer() {
       // Phase 3 — slide new content into view
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          container.style.transition = "transform 0.35s ease-out";
+          container.style.transition = "transform 2s ease-out";
           container.style.transform  = "translateX(0)";
 
           container.addEventListener("transitionend", function onSlideIn(e: TransitionEvent) {
@@ -95,10 +102,10 @@ function PageRenderer() {
   return (
     <NavigationCtx.Provider value={{ navigate, goBack, resetAndGoHome }}>
       <div className="spa-container" ref={containerRef}>
-        <div className="spa-content">
-          <div className="nav-banner">
-            <BackButton />
-          </div>
+        <div className="nav-banner">
+          <BackButton />
+        </div>
+        <div className="page-content">
           {currentPage === "PAGE_1" && <WelcomeScreen />}
           {currentPage === "PAGE_2" && <EventSelectionScreen />}
           {currentPage === "PAGE_3" && <ImportanceSelectionScreen />}
