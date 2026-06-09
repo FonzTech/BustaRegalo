@@ -50,7 +50,7 @@ function PageRenderer() {
     // Phase 1 — slide current content off-screen
     container.style.pointerEvents = "none";
     void container.offsetHeight;
-    container.style.transition = "transform 2s ease-in";
+    container.style.transition = "transform 0.35s ease-in";
     container.style.transform  = `translateX(${slideOut})`;
 
     container.addEventListener("transitionend", function onSlideOut(e: TransitionEvent) {
@@ -68,7 +68,7 @@ function PageRenderer() {
       // Phase 3 — slide new content into view
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          container.style.transition = "transform 2s ease-out";
+          container.style.transition = "transform 0.35s ease-out";
           container.style.transform  = "translateX(0)";
 
           container.addEventListener("transitionend", function onSlideIn(e: TransitionEvent) {
@@ -102,15 +102,17 @@ function PageRenderer() {
   return (
     <NavigationCtx.Provider value={{ navigate, goBack, resetAndGoHome }}>
       <div className="spa-container" ref={containerRef}>
-        <div className="nav-banner">
-          <BackButton />
-        </div>
-        <div className="page-content">
-          {currentPage === "PAGE_1" && <WelcomeScreen />}
-          {currentPage === "PAGE_2" && <EventSelectionScreen />}
-          {currentPage === "PAGE_3" && <ImportanceSelectionScreen />}
-          {currentPage === "PAGE_4" && <RegionalSelectionScreen />}
-          {currentPage === "PAGE_5" && <ResultScreen />}
+        <div className="spa-content-wrapper">
+          <div className="nav-banner">
+            <BackButton />
+          </div>
+          <div className="page-content">
+            {currentPage === "PAGE_1" && <WelcomeScreen />}
+            {currentPage === "PAGE_2" && <EventSelectionScreen />}
+            {currentPage === "PAGE_3" && <ImportanceSelectionScreen />}
+            {currentPage === "PAGE_4" && <RegionalSelectionScreen />}
+            {currentPage === "PAGE_5" && <ResultScreen />}
+          </div>
         </div>
       </div>
     </NavigationCtx.Provider>
