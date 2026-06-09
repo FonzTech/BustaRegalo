@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+html,
+body {
+  overflow: hidden;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  @apply bg-white dark:bg-gray-950;
+
+  @media (prefers-color-scheme: dark) {
+    color-scheme: dark;
+  }
+}
+
+/* Full-viewport SPA container; each page fills this space */
+.spa-container {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Each page occupies the full viewport and allows internal vertical scroll */
+.welcome-screen {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.welcome-title {
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.welcome-subtitle {
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 400;
+  color: #555;
+
+  @media (prefers-color-scheme: dark) {
+    color: #aaa;
+  }
+}
+
+.start-button {
+  margin-top: 1.5rem;
+  padding: 0.75rem 2rem;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 600;
+  border: none;
+  border-radius: 0.5rem;
+  background-color: #111;
+  color: #fff;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    opacity: 0.8;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    background-color: #f5f5f5;
+    color: #111;
+  }
+}
+
+/* Page 2 — event selection */
+.event-selection-screen {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 2rem;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.event-selection-title {
+  font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.event-selection-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 320px;
+}
+
+.event-choice-button {
+  width: 100%;
+  padding: 0.85rem 1.5rem;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  font-weight: 500;
+  border: 2px solid #111;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: #111;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    background: #111;
+    color: #fff;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    border-color: #f5f5f5;
+    color: #f5f5f5;
+
+    &:hover {
+      background: #f5f5f5;
+      color: #111;
+    }
+  }
+}
+
+/* Page 3 — importance selection (reuses event-choice-button) */
+.importance-selection-screen {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 2rem;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.importance-selection-title {
+  font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.importance-selection-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 320px;
+}
+
+/* Page 4 — regional selection (reuses event-choice-button) */
+.regional-selection-screen {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 2rem;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.regional-selection-title {
+  font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.regional-selection-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 320px;
+}
+
+/* Page 5 — result */
+.result-screen {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 2rem;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.result-title {
+  font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.result-amount {
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 700;
+  color: #28a745;
+
+  @media (prefers-color-scheme: dark) {
+    color: #85ea9d;
+  }
+}
+.stub-screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stub-text {
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  color: #888;
+}
+
+/* Back button — fixed top-left overlay */
+.back-button {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #111;
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    opacity: 0.6;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    color: #f5f5f5;
+  }
+}
