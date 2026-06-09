@@ -17,9 +17,9 @@ This specification details the user interface layout, dynamic styling rules, deb
 ### Content & Visual Copy
 The layout consists of a structured, vertically centered result stack containing conditional headings, a styled monetary placeholder, and a termination action button:
 
-* **Conditional Main Title (Option A):** `Ecco quanto dovreste regalare ai festeggiati.`
+* **Conditional Main Title (Option A):** `Ecco quanto dovreste regalare a persona ai festeggiati.`
     * *Trigger Condition:* Rendered if the user selected `Matrimonio` on Page 2.
-* **Conditional Main Title (Option B):** `Ecco quanto dovreste regalare al festeggiato.`
+* **Conditional Main Title (Option B):** `Ecco quanto dovreste regalare a persona al festeggiato.`
     * *Trigger Condition:* Rendered if the user selected `Compleanno`, `Battesimo`, or `Altro` on Page 2.
 
 * **Dynamic Subtitle (Formula Placeholder):** * *Text Content:* `123 euro`

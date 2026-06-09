@@ -95,12 +95,16 @@ function PageRenderer() {
   return (
     <NavigationCtx.Provider value={{ navigate, goBack, resetAndGoHome }}>
       <div className="spa-container" ref={containerRef}>
-        <BackButton />
-        {currentPage === "PAGE_1" && <WelcomeScreen />}
-        {currentPage === "PAGE_2" && <EventSelectionScreen />}
-        {currentPage === "PAGE_3" && <ImportanceSelectionScreen />}
-        {currentPage === "PAGE_4" && <RegionalSelectionScreen />}
-        {currentPage === "PAGE_5" && <ResultScreen />}
+        <div className="spa-content">
+          <div className="nav-banner">
+            <BackButton />
+          </div>
+          {currentPage === "PAGE_1" && <WelcomeScreen />}
+          {currentPage === "PAGE_2" && <EventSelectionScreen />}
+          {currentPage === "PAGE_3" && <ImportanceSelectionScreen />}
+          {currentPage === "PAGE_4" && <RegionalSelectionScreen />}
+          {currentPage === "PAGE_5" && <ResultScreen />}
+        </div>
       </div>
     </NavigationCtx.Provider>
   );
