@@ -30,9 +30,7 @@ function PageRenderer() {
     window.addEventListener("wheel", preventDefault, opts);
     window.addEventListener("touchmove", preventDefault, opts);
     window.addEventListener("keydown", handleKey, opts);
-    console.log("added");
     return () => {
-      console.log("remoed");
       window.removeEventListener("wheel", preventDefault);
       window.removeEventListener("touchmove", preventDefault);
       window.removeEventListener("keydown", handleKey);
